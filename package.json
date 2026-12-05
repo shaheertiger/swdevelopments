@@ -1,0 +1,11 @@
+{
+  "name": "sw-developments-site",
+  "private": true,
+  "type": "module",
+  "description": "SW Developments — call-focused landing site for Google Ads (Saskatoon basement, kitchen & bathroom renovations).",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && npx --yes serve dist -l 3000"
+  },
+  "engines": { "node": ">=18" }
+}
