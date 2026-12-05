@@ -32,12 +32,15 @@ Every page has:
 
 ### Environment variables
 
+The Google tag, Ads ID and lead-form conversion are already set in `build.mjs`. Environment variables only override them.
+
 | Variable | What it is |
 | --- | --- |
-| `GOOGLE_ADS_ID` | Your Google Ads tag ID, e.g. `AW-123456789` |
+| `GOOGLE_TAG_ID` | Google tag container. Already set to `GTM-PFMXH5BC` |
+| `GOOGLE_ADS_ID` | Google Ads account tag. Already set to `AW-18616112512` |
 | `ADS_CALL_CLICK_LABEL` | Conversion label for **"Clicks on your number on your mobile website"** |
 | `ADS_CALL_FORWARD_LABEL` | Conversion label for **"Calls to a Google forwarding number on your website"**. This swaps the number on the page for a Google forwarding number, so actual calls (and their length) are counted |
-| `ADS_LEAD_LABEL` | Conversion label for the quote form. Create a "Submit lead form" conversion |
+| `ADS_LEAD_LABEL` | Quote-form conversion. Already set to the "Submit lead form" label (value 1.0 CAD, fires on `/thank-you`) |
 | `GA4_ID` | *(optional)* Google Analytics 4 ID, `G-XXXXXXX` |
 | `RESEND_API_KEY` | API key from [resend.com](https://resend.com), used to email form leads |
 | `LEAD_TO_EMAIL` | Where leads are emailed (separate several addresses with commas) |

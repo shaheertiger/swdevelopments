@@ -22,10 +22,13 @@ const SITE = {
   reviewsUrl: "https://www.google.com/maps/search/?api=1&query=SW+Developments+Builder+and+Renovator+3010+Diefenbaker+Dr+Saskatoon",
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=3010+Diefenbaker+Dr,+Saskatoon,+SK+S7L+7K2",
   // Google Ads (e.g. AW-123456789) + conversion labels
-  adsId: env.GOOGLE_ADS_ID || "",
+  gtmId: env.GOOGLE_TAG_ID || "GTM-PFMXH5BC",          // Google tag container (from Google Ads)
+  adsId: env.GOOGLE_ADS_ID || "AW-18616112512",
   callClickLabel: env.ADS_CALL_CLICK_LABEL || "",     // "Clicks on your number on mobile website"
   callForwardLabel: env.ADS_CALL_FORWARD_LABEL || "", // "Calls to a Google forwarding number on your website"
-  leadLabel: env.ADS_LEAD_LABEL || "",                // Quote form submission
+  leadLabel: env.ADS_LEAD_LABEL || "3YfbCIee98UdEICr7axF", // "Submit lead form" conversion
+  leadValue: 1.0,
+  currency: "CAD",
   ga4Id: env.GA4_ID || "",
 };
 
@@ -231,10 +234,17 @@ const img = (p, { cls = "", eager = false, sizes = "" } = {}) =>
 function head(page) {
   const canonical = SITE.url + (page.path === "/" ? "/" : page.path);
   const heroHref = page.hero ? `/images/${page.hero.file}${page.hero.srcset ? "-800" : ""}.webp` : "";
-  const tagId = SITE.adsId || SITE.ga4Id;
-  const tracking = tagId
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${tagId}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${SITE.adsId ? `gtag('config','${SITE.adsId}');` : ""}${SITE.ga4Id ? `gtag('config','${SITE.ga4Id}');` : ""}${SITE.adsId && SITE.callForwardLabel ? `gtag('config','${SITE.adsId}/${SITE.callForwardLabel}',{phone_conversion_number:'${SITE.phone}'});` : ""}${page.conversion && SITE.adsId && SITE.leadLabel ? `gtag('event','conversion',{send_to:'${SITE.adsId}/${SITE.leadLabel}'});` : ""}</script>`
+  // Google tag container snippet (exactly as provided by Google), plus gtag.js for the
+  // Ads account so the conversion event snippets below are processed.
+  const gtagId = SITE.adsId || SITE.ga4Id;
+  const cmds = [
+    SITE.adsId && `gtag('config','${SITE.adsId}');`,
+    SITE.ga4Id && `gtag('config','${SITE.ga4Id}');`,
+    SITE.adsId && SITE.callForwardLabel && `gtag('config','${SITE.adsId}/${SITE.callForwardLabel}',{phone_conversion_number:'${SITE.phone}'});`,
+    page.conversion && SITE.adsId && SITE.leadLabel && `gtag('event','conversion',{send_to:'${SITE.adsId}/${SITE.leadLabel}',value:${SITE.leadValue},currency:'${SITE.currency}'});`,
+  ].filter(Boolean).join("");
+  const tracking = (SITE.gtmId || gtagId)
+    ? `${SITE.gtmId ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${SITE.gtmId}"></script>\n` : ""}${gtagId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${gtagId}"></script>\n` : ""}<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${cmds}</script>`
     : "";
   return `<!DOCTYPE html>
 <html lang="en-CA">
