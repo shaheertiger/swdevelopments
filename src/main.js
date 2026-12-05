@@ -10,7 +10,7 @@
     gtagSafe("event", "phone_call_click", { link_location: a.getAttribute("data-loc") || "page" });
     if (C.adsId && C.callClickLabel && !callFired) {
       callFired = true;
-      gtagSafe("event", "conversion", { send_to: C.adsId + "/" + C.callClickLabel });
+      gtagSafe("event", "conversion", { send_to: C.adsId + "/" + C.callClickLabel, value: C.callValue, currency: C.currency, transport_type: "beacon" });
     }
   });
 

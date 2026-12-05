@@ -24,7 +24,7 @@ const SITE = {
   // Google Ads (e.g. AW-123456789) + conversion labels
   gtmId: env.GOOGLE_TAG_ID || "GTM-PFMXH5BC",          // Google tag container (from Google Ads)
   adsId: env.GOOGLE_ADS_ID || "AW-18616112512",
-  callClickLabel: env.ADS_CALL_CLICK_LABEL || "",     // "Clicks on your number on mobile website"
+  callClickLabel: env.ADS_CALL_CLICK_LABEL || "j-2BCIDC-sUdEICr7axF", // "Contact" – click on any phone number/call button
   callForwardLabel: env.ADS_CALL_FORWARD_LABEL || "", // "Calls to a Google forwarding number on your website"
   leadLabel: env.ADS_LEAD_LABEL || "3YfbCIee98UdEICr7axF", // "Submit lead form" conversion
   leadValue: 1.0,
@@ -290,7 +290,7 @@ const foot = () => `<footer class="footer"><div class="wrap">
 </div></footer>
 <div class="callbar">${callBtn("sticky-bar", "btn btn-call", "Call Now")}<a class="btn btn-ghost" href="#quote">Free Quote</a></div>
 <dialog class="lightbox" id="lightbox"><button class="close" aria-label="Close">×</button><img src="data:," alt=""><p></p></dialog>
-<script>window.SW=${JSON.stringify({ adsId: SITE.adsId, callClickLabel: SITE.callClickLabel, phone: SITE.phone, phoneTel: SITE.phoneTel })};</script>
+<script>window.SW=${JSON.stringify({ adsId: SITE.adsId, callClickLabel: SITE.callClickLabel, callValue: SITE.leadValue, currency: SITE.currency, phone: SITE.phone, phoneTel: SITE.phoneTel })};</script>
 <script>${js}</script>
 </body></html>`;
 
